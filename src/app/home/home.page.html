@@ -1,0 +1,23 @@
+<ion-content>
+  <ion-list *ngIf="mostrarLista">
+    <ion-item *ngFor="let usuario of usuarios">
+      <ion-avatar slot="start">
+        <img [src]="usuario.picture.medium"/>
+      </ion-avatar>
+
+      <ion-label>
+        <h1>{{usuario.name.first + " " + usuario.name.last}}</h1>
+        <h2>{{"Sex: " + usuario.gender}}</h2>
+        <p>{{"Email: " + usuario.email}}</p>
+        <p>{{"Address" + usuario.location.city + ", " + usuario.location.state + ", " + usuario.location.country}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" color="secondary" (click)="reloadUsers()">Abrir lista</ion-button>
+    <ion-button expand="block" color="primary" (click)="closeUsers()">Cerrar lista</ion-button>
+  </ion-toolbar>
+</ion-footer>
